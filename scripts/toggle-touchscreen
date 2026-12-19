@@ -12,8 +12,8 @@ STATE=$(cat "$STATE_FILE")
 
 if [ "$STATE" = "enabled" ]; then
   echo "Disabling touchscreen..."
-  echo -n "$DEVICE_ID" | sudo tee "$DRIVER_PATH/unbind" && echo "disabled" > "$STATE_FILE"
+  echo -n "$DEVICE_ID" | sudo tee "$DRIVER_PATH/unbind" > /dev/null && echo "disabled" > "$STATE_FILE"
 else
   echo "Enabling touchscreen..."
-  echo -n "$DEVICE_ID" | sudo tee "$DRIVER_PATH/bind" && echo "enabled" > "$STATE_FILE"
+  echo -n "$DEVICE_ID" | sudo tee "$DRIVER_PATH/bind" > /dev/null && echo "enabled" > "$STATE_FILE"
 fi
