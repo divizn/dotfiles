@@ -1,0 +1,37 @@
+{
+    "workbench.colorTheme": "Catppuccin Macchiato",
+    "editor.linkedEditing": true,
+    "terminal.external.linuxExec": "zsh",
+    "terminal.integrated.defaultProfile.windows": "Git Bash",
+    "workbench.sideBar.location": "right",
+    "settingsSync.ignoredSettings": [
+        "workbench.colorTheme",
+        "workbench.iconTheme",
+    ],
+    "workbench.startupEditor": "none",
+    "github.copilot.enable": {
+        "*": true,
+        "plaintext": false,
+        "markdown": false,
+        "scminput": false
+    },
+    "window.zoomLevel": 1,
+    "vs-kubernetes": {
+        "vscode-kubernetes.helm-path-linux": "/home/phon/.local/state/vs-kubernetes/tools/helm/linux-amd64/helm",
+        "vscode-kubernetes.kubectl-path-linux": "/home/phon/.local/state/vs-kubernetes/tools/kubectl/kubectl"
+    },
+    "workbench.editorAssociations": {
+        "*.zip": "default"
+    },
+    "makefile.configureOnOpen": true,
+    "C_Cpp.autocompleteAddParentheses": true,
+    "git.openRepositoryInParentFolders": "always",
+    "workbench.iconTheme": "material-icon-theme",
+    "svelte.enable-ts-plugin": true,
+    "go.toolsManagement.autoUpdate": true,
+    "dart.flutterSdkPath": "/home/phon/.flutter/flutter/flutter",
+    "python.analysis.typeCheckingMode": "standard",
+    "docker.extension.enableComposeLanguageServer": false,
+    "security.workspace.trust.untrustedFiles": "open",
+    "workbench.secondarySideBar.defaultVisibility": "hidden",
+}
