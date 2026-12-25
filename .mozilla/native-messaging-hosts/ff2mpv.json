@@ -1,0 +1,7 @@
+{
+  "name": "ff2mpv",
+  "description": "ff2mpv's external manifest",
+  "path": "/home/phon/scripts/ff2mpv-host",
+  "type": "stdio",
+  "allowed_extensions": ["ff2mpv@yossarian.net"]
+}
