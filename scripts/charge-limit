@@ -1,0 +1,13 @@
+#!/bin/bash
+
+BAT="/sys/class/power_supply/BAT0"
+
+if [ "$(cat "$BAT/charge_control_end_threshold")" -lt 100 ]; then
+  echo 100 | sudo -n tee "$BAT/charge_control_end_threshold" > /dev/null
+  echo 0 | sudo -n tee "$BAT/charge_control_start_threshold" > /dev/null
+  notify-send -i battery-full "Charging to 100%" "Run Toggle charge limit again to go back to 80%"
+else
+  echo 80 | sudo -n tee "$BAT/charge_control_end_threshold" > /dev/null
+  echo 75 | sudo -n tee "$BAT/charge_control_start_threshold" > /dev/null
+  notify-send -i battery-good "Charge limit on" "Stops at 80%, tops up below 75%"
+fi
