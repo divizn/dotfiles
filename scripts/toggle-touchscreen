@@ -3,6 +3,7 @@
 DEVICE_ID="0003:2386:432E.0001"
 DRIVER_PATH="/sys/bus/hid/drivers/hid-multitouch"
 STATE_FILE="/tmp/touchscreen_state"
+SOUNDS="/usr/share/sounds/freedesktop/stereo"
 
 if [ ! -f "$STATE_FILE" ]; then
   echo "enabled" > "$STATE_FILE"
@@ -12,8 +13,8 @@ STATE=$(cat "$STATE_FILE")
 
 if [ "$STATE" = "enabled" ]; then
   echo "Disabling touchscreen..."
-  echo -n "$DEVICE_ID" | sudo tee "$DRIVER_PATH/unbind" > /dev/null && echo "disabled" > "$STATE_FILE"
+  echo -n "$DEVICE_ID" | sudo tee "$DRIVER_PATH/unbind" > /dev/null && echo "disabled" > "$STATE_FILE" && pw-play "$SOUNDS/device-removed.oga"
 else
   echo "Enabling touchscreen..."
-  echo -n "$DEVICE_ID" | sudo tee "$DRIVER_PATH/bind" > /dev/null && echo "enabled" > "$STATE_FILE"
+  echo -n "$DEVICE_ID" | sudo tee "$DRIVER_PATH/bind" > /dev/null && echo "enabled" > "$STATE_FILE" && pw-play "$SOUNDS/device-added.oga"
 fi
