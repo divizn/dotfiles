@@ -1,21 +1,21 @@
 #!/bin/bash
 
 BAT="/sys/class/power_supply/BAT0"
-SOUNDS="/usr/share/sounds/freedesktop/stereo"
+SOUNDS="/usr/share/sounds"
 
 if [ "$(cat "$BAT/charge_control_end_threshold")" -lt 100 ]; then
-  end=100 start=0 sound=power-plug
+  end=100 start=0 sound=Oxygen-Sys-App-Negative
   title="Charging to 100%" body="Toggle again to go back to the 80% limit"
 else
-  end=80 start=75 sound=complete
+  end=80 start=75 sound=Oxygen-Sys-App-Positive
   title="Charge limit on" body="Stops at 80%, tops up below 75%"
 fi
 
 if echo "$end" | sudo -n tee "$BAT/charge_control_end_threshold" > /dev/null &&
   echo "$start" | sudo -n tee "$BAT/charge_control_start_threshold" > /dev/null; then
   notify-send -i battery-good "$title" "$body"
-  pw-play "$SOUNDS/$sound.oga"
+  pw-play --volume 2.0 "$SOUNDS/$sound.ogg"
 else
   notify-send -u critical -i dialog-error "Charge limit unchanged" "Couldn't write the battery thresholds"
-  pw-play "$SOUNDS/dialog-error.oga"
+  pw-play --volume 2.0 "$SOUNDS/Oxygen-Sys-App-Error.ogg"
 fi
