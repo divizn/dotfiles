@@ -3,4 +3,4 @@ Type=Application
 Name=Toggle charge limit
 Comment=Switch the battery between an 80%% limit and a full charge
 Icon=battery-good
-Exec=/home/phon/scripts/charge-limit
+Exec=charge-limit

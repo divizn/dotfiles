@@ -3,4 +3,4 @@ Type=Application
 Name=Wi-Fi sign-in
 Comment=Pause encrypted DNS so a hotel or café sign-in page can load
 Icon=network-wireless
-Exec=/home/phon/scripts/wifi-login
+Exec=wifi-login
