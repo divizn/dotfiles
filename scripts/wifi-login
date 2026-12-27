@@ -1,0 +1,39 @@
+#!/bin/bash
+
+DROPIN_DIR="/run/systemd/resolved.conf.d"
+DROPIN="$DROPIN_DIR/zz-wifi-login.conf"
+SOUNDS="/usr/share/sounds"
+TIMEOUT=600
+
+restore() {
+  sudo -n rm -f "$DROPIN" && sudo -n systemctl restart systemd-resolved
+}
+
+if ! { sudo -n mkdir -p "$DROPIN_DIR" &&
+  printf '[Resolve]\nDNS=\nDomains=\nDNSOverTLS=no\n' | sudo -n tee "$DROPIN" > /dev/null &&
+  sudo -n systemctl restart systemd-resolved; }; then
+  notify-send -u critical -i dialog-error "Wi-Fi sign-in unavailable" "Couldn't switch DNS for the sign-in page"
+  pw-play --volume 2.0 "$SOUNDS/Oxygen-Sys-App-Error.ogg"
+  exit 1
+fi
+
+notify-send -i network-wireless "Sign in to the Wi-Fi" "Encrypted DNS is paused until you're online"
+xdg-open http://neverssl.com
+
+for ((waited = 0; waited < TIMEOUT; waited += 5)); do
+  sleep 5
+  [ "$(nmcli networking connectivity check)" = full ] && break
+done
+
+if restore; then
+  if [ "$(nmcli networking connectivity check)" = full ]; then
+    notify-send -i network-wireless "Signed in" "Encrypted DNS is back on"
+    pw-play --volume 2.0 "$SOUNDS/Oxygen-Sys-App-Positive.ogg"
+  else
+    notify-send -i network-wireless "Sign-in timed out" "Encrypted DNS is back on. Run Wi-Fi sign-in again if you still need the page"
+    pw-play --volume 2.0 "$SOUNDS/Oxygen-Sys-App-Negative.ogg"
+  fi
+else
+  notify-send -u critical -i dialog-error "Encrypted DNS still paused" "Couldn't restore it, rebooting will"
+  pw-play --volume 2.0 "$SOUNDS/Oxygen-Sys-App-Error.ogg"
+fi
