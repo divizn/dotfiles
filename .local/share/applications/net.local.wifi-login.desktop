@@ -3,4 +3,4 @@ Type=Application
 Name=Wi-Fi sign-in
 Comment=Pause encrypted DNS so a hotel or café sign-in page can load
 Icon=network-wireless
-Exec=wifi-login
+Exec=sh -c "\\$HOME/.local/bin/wifi-login"

@@ -3,4 +3,4 @@ Type=Application
 Name=Toggle charge limit
 Comment=Switch the battery between an 80%% limit and a full charge
 Icon=battery-good
-Exec=charge-limit
+Exec=sh -c "\\$HOME/.local/bin/charge-limit"

@@ -1,5 +1,5 @@
 [Desktop Entry]
 Type=Application
 Name=Toggle touchscreen
-Exec=toggle-touchscreen
+Exec=sh -c "\\$HOME/.local/bin/toggle-touchscreen"
 NoDisplay=true
