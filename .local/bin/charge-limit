@@ -3,15 +3,16 @@
 BAT="/sys/class/power_supply/BAT0"
 SOUNDS="/usr/share/sounds"
 
-if [ "$(cat "$BAT/charge_control_end_threshold")" -lt 100 ]; then
-  end=100 start=0 sound=Oxygen-Sys-App-Negative
-  title="Charging to 100%" body="Toggle again to go back to the 80% limit"
+if [ "$(cat "$BAT/charge_control_end_threshold")" -le 80 ]; then
+  end=90 start=85 sound=Oxygen-Sys-App-Negative
+  title="Charging to 90%" body="Toggle again to go back to the 80% limit"
 else
   end=80 start=75 sound=Oxygen-Sys-App-Positive
   title="Charge limit on" body="Stops at 80%, tops up below 75%"
 fi
 
-if echo "$end" | sudo -n tee "$BAT/charge_control_end_threshold" > /dev/null &&
+if echo 0 | sudo -n tee "$BAT/charge_control_start_threshold" > /dev/null &&
+  echo "$end" | sudo -n tee "$BAT/charge_control_end_threshold" > /dev/null &&
   echo "$start" | sudo -n tee "$BAT/charge_control_start_threshold" > /dev/null; then
   notify-send -i battery-good "$title" "$body"
   pw-play --volume 2.0 "$SOUNDS/$sound.ogg"
